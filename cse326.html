@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>CampusConnect</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: #f1f4fa;
+}
+
+header, footer {
+    background: #101d38;
+    color: white;
+    padding: 20px 8%;
+}
+
+header p { color: #9eb5ff; }
+
+.banner {
+    background: linear-gradient(120deg,#142544,#315efb);
+    color: white;
+    padding: 35px;
+    margin: 30px 8%;
+    border-radius: 15px;
+}
+
+.container { margin: 30px 8%; }
+
+input, textarea {
+    width: 95%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+}
+
+.notices {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    width: 25%;
+    border-radius: 12px;
+    border-top: 4px solid #315efb;
+}
+
+.card p { color: #68758c; }
+
+.tag { color: #315efb; }
+
+button {
+    background: #315efb;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 7px;
+}
+
+.form {
+    background: white;
+    padding: 25px;
+    margin-top: 35px;
+    border-radius: 12px;
+}
+
+@media(max-width:700px) {
+    .card { width: 100%; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>CampusConnect</h1>
+    <p>Digital Notice Board</p>
+    College Portal
+</header>
+
+<div class="banner">
+    <h2>Welcome to CampusConnect!</h2>
+    <h3>Stay Updated. Stay Connected.</h3>
+    <p>All your college announcements in one place.</p>
+</div>
+
+<div class="container">
+
+<h2>Latest Announcements</h2>
+
+<input type="text" id="search"
+placeholder="Search notices..." onkeyup="searchNotice()">
+
+<div class="notices" id="noticeBox">
+
+<div class="card">
+    <span class="tag">ACADEMIC</span>
+    <h3>Examination Schedule</h3>
+    <p>Semester exams start from 10 December.</p>
+</div>
+
+<div class="card">
+    <span class="tag">EVENTS</span>
+    <h3>Annual Cultural Fest</h3>
+    <p>Join us for music, dance and fun activities.</p>
+</div>
+
+<div class="card">
+    <span class="tag">GENERAL</span>
+    <h3>Library Updates</h3>
+    <p>Library timing is 9 AM to 6 PM.</p>
+</div>
+
+</div>
+
+<div class="form">
+
+<h2>Publish New Notice</h2>
+
+<input type="text" id="title" placeholder="Notice title">
+
+<textarea id="message" placeholder="Notice details"></textarea>
+
+<button onclick="addNotice()">Publish Notice</button>
+
+</div>
+</div>
+
+<footer>
+    <h3>CampusConnect</h3>
+    <p>Digital Notice Board | 2026</p>
+    <p>Made using HTML, CSS and JavaScript</p>
+</footer>
+
+<script>
+
+function addNotice() {
+
+    let t = document.getElementById("title").value;
+    let m = document.getElementById("message").value;
+
+    if(t == "" || m == "") {
+        alert("Please fill all details");
+    }
+    else {
+        document.getElementById("noticeBox").innerHTML +=
+        '<div class="card"><span class="tag">NEW NOTICE</span><h3>'
+        + t + '</h3><p>' + m + '</p></div>';
+
+        document.getElementById("title").value = "";
+        document.getElementById("message").value = "";
+
+        alert("Notice Published Successfully!");
+    }
+}
+
+function searchNotice() {
+
+    let s = document.getElementById("search").value.toLowerCase();
+    let c = document.getElementsByClassName("card");
+
+    for(let i = 0; i < c.length; i++) {
+
+        if(c[i].innerText.toLowerCase().includes(s)) {
+            c[i].style.display = "block";
+        }
+        else {
+            c[i].style.display = "none";
+        }
+    }
+}
+
+</script>
+
+</body>
+</html>
